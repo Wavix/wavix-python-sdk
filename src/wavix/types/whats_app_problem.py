@@ -5,6 +5,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .whats_app_problem_error import WhatsAppProblemError
 from .whats_app_problem_error_class import WhatsAppProblemErrorClass
 
 
@@ -30,7 +31,7 @@ class WhatsAppProblem(UniversalBaseModel):
 
     detail: str = pydantic.Field()
     """
-    Human-readable explanation of this occurrence of the problem.
+    Human-readable explanation of this occurrence of the problem. For a validation error, a short summary: `errors` has the field-specific text.
     """
 
     instance: str = pydantic.Field()
@@ -51,6 +52,11 @@ class WhatsAppProblem(UniversalBaseModel):
     error_code: typing.Optional[str] = pydantic.Field(default=None)
     """
     Stable machine-readable error code. It's the problem type slug in upper case, with underscores in place of hyphens.
+    """
+
+    errors: typing.Optional[typing.List[WhatsAppProblemError]] = pydantic.Field(default=None)
+    """
+    Every invalid field or query parameter of a request that failed validation. If more than 100 are invalid, it lists 100 of them. Absent on other errors, and if the request body or the query string can't be parsed.
     """
 
     service_window_closed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)

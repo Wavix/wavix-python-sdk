@@ -290,6 +290,7 @@ if typing.TYPE_CHECKING:
         WhatsAppMessagesGroupEvent_WhatsappMessageSent,
     )
     from .whats_app_problem import WhatsAppProblem
+    from .whats_app_problem_error import WhatsAppProblemError
     from .whats_app_problem_error_class import WhatsAppProblemErrorClass
     from .whats_app_send_audio_content import WhatsAppSendAudioContent
     from .whats_app_send_buttons import WhatsAppSendButtons
@@ -719,6 +720,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WhatsAppMessagesGroupEvent_WhatsappMessageReceived": ".whats_app_messages_group_event",
     "WhatsAppMessagesGroupEvent_WhatsappMessageSent": ".whats_app_messages_group_event",
     "WhatsAppProblem": ".whats_app_problem",
+    "WhatsAppProblemError": ".whats_app_problem_error",
     "WhatsAppProblemErrorClass": ".whats_app_problem_error_class",
     "WhatsAppSendAudioContent": ".whats_app_send_audio_content",
     "WhatsAppSendButtons": ".whats_app_send_buttons",
@@ -1154,6 +1156,7 @@ __all__ = [
     "WhatsAppMessagesGroupEvent_WhatsappMessageReceived",
     "WhatsAppMessagesGroupEvent_WhatsappMessageSent",
     "WhatsAppProblem",
+    "WhatsAppProblemError",
     "WhatsAppProblemErrorClass",
     "WhatsAppSendAudioContent",
     "WhatsAppSendButtons",
