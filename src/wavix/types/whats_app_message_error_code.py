@@ -17,6 +17,7 @@ WhatsAppMessageErrorCode = typing.Union[
         "SERVICE_UNAVAILABLE",
         "MESSAGE_EXPIRED",
         "DELIVERY_FAILED",
+        "DESTINATION_NOT_PRICED",
     ],
     typing.Any,
 ]

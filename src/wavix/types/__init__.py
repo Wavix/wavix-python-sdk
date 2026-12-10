@@ -316,6 +316,14 @@ if typing.TYPE_CHECKING:
     from .whats_app_send_template import WhatsAppSendTemplate
     from .whats_app_send_template_button import WhatsAppSendTemplateButton
     from .whats_app_send_template_button_type import WhatsAppSendTemplateButtonType
+    from .whats_app_send_template_carousel import WhatsAppSendTemplateCarousel
+    from .whats_app_send_template_carousel_cards_item import WhatsAppSendTemplateCarouselCardsItem
+    from .whats_app_send_template_carousel_cards_item_buttons_item import (
+        WhatsAppSendTemplateCarouselCardsItemButtonsItem,
+    )
+    from .whats_app_send_template_carousel_cards_item_buttons_item_type import (
+        WhatsAppSendTemplateCarouselCardsItemButtonsItemType,
+    )
     from .whats_app_send_template_header import WhatsAppSendTemplateHeader
     from .whats_app_send_template_header_type import WhatsAppSendTemplateHeaderType
     from .whats_app_send_text_content import WhatsAppSendTextContent
@@ -744,6 +752,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WhatsAppSendTemplate": ".whats_app_send_template",
     "WhatsAppSendTemplateButton": ".whats_app_send_template_button",
     "WhatsAppSendTemplateButtonType": ".whats_app_send_template_button_type",
+    "WhatsAppSendTemplateCarousel": ".whats_app_send_template_carousel",
+    "WhatsAppSendTemplateCarouselCardsItem": ".whats_app_send_template_carousel_cards_item",
+    "WhatsAppSendTemplateCarouselCardsItemButtonsItem": ".whats_app_send_template_carousel_cards_item_buttons_item",
+    "WhatsAppSendTemplateCarouselCardsItemButtonsItemType": ".whats_app_send_template_carousel_cards_item_buttons_item_type",
     "WhatsAppSendTemplateHeader": ".whats_app_send_template_header",
     "WhatsAppSendTemplateHeaderType": ".whats_app_send_template_header_type",
     "WhatsAppSendTextContent": ".whats_app_send_text_content",
@@ -1180,6 +1192,10 @@ __all__ = [
     "WhatsAppSendTemplate",
     "WhatsAppSendTemplateButton",
     "WhatsAppSendTemplateButtonType",
+    "WhatsAppSendTemplateCarousel",
+    "WhatsAppSendTemplateCarouselCardsItem",
+    "WhatsAppSendTemplateCarouselCardsItemButtonsItem",
+    "WhatsAppSendTemplateCarouselCardsItemButtonsItemType",
     "WhatsAppSendTemplateHeader",
     "WhatsAppSendTemplateHeaderType",
     "WhatsAppSendTextContent",

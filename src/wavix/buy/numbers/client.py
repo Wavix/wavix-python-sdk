@@ -71,6 +71,7 @@ class NumbersClient:
         client.buy.numbers.list(
             country_id=1,
             city_id=1,
+            per_page=25,
         )
         """
         _response = self._raw_client.list(
@@ -152,6 +153,7 @@ class AsyncNumbersClient:
             await client.buy.numbers.list(
                 country_id=1,
                 city_id=1,
+                per_page=25,
             )
 
 
