@@ -5,10 +5,10 @@
   "generatorConfig": {
     "client_class_name": "Wavix"
   },
-  "originGitCommit": "164468cae6361bae32e71baaa82f4b13a3717b4e",
+  "originGitCommit": "470c9be6326535df306adb2fc441efa1c5e6f807",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "3.3.1",
+  "requestedVersion": "3.4.0",
   "ciProvider": "github",
-  "sdkVersion": "3.3.1"
+  "sdkVersion": "3.4.0"
 }

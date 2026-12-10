@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .whats_app_send_template_button import WhatsAppSendTemplateButton
+from .whats_app_send_template_carousel import WhatsAppSendTemplateCarousel
 from .whats_app_send_template_header import WhatsAppSendTemplateHeader
 
 
@@ -32,6 +33,11 @@ class WhatsAppSendTemplate(UniversalBaseModel):
     buttons: typing.Optional[typing.List[WhatsAppSendTemplateButton]] = pydantic.Field(default=None)
     """
     Dynamic values for the template's `buttons` component, one entry per button, matching the template's button order. Each entry accepts only the fields its `type` uses.
+    """
+
+    carousel: typing.Optional[WhatsAppSendTemplateCarousel] = pydantic.Field(default=None)
+    """
+    Values for the cards of a carousel template, one entry per card of the template, in the template's card order. Send it only for a carousel template, and without `header` or `buttons`.
     """
 
     if IS_PYDANTIC_V2:

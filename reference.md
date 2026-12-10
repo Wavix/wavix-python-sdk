@@ -6044,7 +6044,7 @@ client.buy.region_cities.list(
 </details>
 
 ## Buy Numbers
-<details><summary><code>client.buy.numbers.<a href="src/wavix/buy/numbers/client.py#L26-L84">list</a>(...) -> AvailableNumberListResponse</code></summary>
+<details><summary><code>client.buy.numbers.<a href="src/wavix/buy/numbers/client.py#L26-L85">list</a>(...) -> AvailableNumberListResponse</code></summary>
 <dl>
 <dd>
 
@@ -6082,6 +6082,7 @@ client = Wavix(
 client.buy.numbers.list(
     country_id=1,
     city_id=1,
+    per_page=25,
 )
 
 ```
