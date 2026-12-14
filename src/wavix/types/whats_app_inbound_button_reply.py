@@ -8,12 +8,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 class WhatsAppInboundButtonReply(UniversalBaseModel):
     """
-    A tap on a quick reply button. Returned in `content.button_reply` of a `whatsapp.message.received` event.
+    A tap on a quick reply button, returned in `content.button_reply` of a `whatsapp.message.received` event. For a carousel card the `id` is `card-<k>-button-<j>`: the card, then the button among all the card's buttons, link buttons included, both from 1, such as `card-2-button-1`.
     """
 
     id: str = pydantic.Field()
     """
-    ID of the button you set when you sent the message, such as the `parameter` of a `quick_reply` template button or the `id` of a button in `content.buttons`. Match on it, not on `title`.
+    ID of the tapped button: the `id` or `parameter` you sent, or `card-<k>-button-<j>` for a carousel card's quick reply. Match on it, not on `title`.
     """
 
     title: str = pydantic.Field()

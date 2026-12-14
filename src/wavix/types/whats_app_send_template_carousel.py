@@ -14,7 +14,7 @@ class WhatsAppSendTemplateCarousel(UniversalBaseModel):
 
     cards: typing.List[WhatsAppSendTemplateCarouselCardsItem] = pydantic.Field()
     """
-    The cards of the carousel.
+    The cards of the carousel. A quick reply tap returns `card-<k>-button-<j>` in `content.button_reply.id`: card, then button among all of the card's buttons, both from 1.
     """
 
     if IS_PYDANTIC_V2:

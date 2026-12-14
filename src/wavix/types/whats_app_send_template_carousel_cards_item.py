@@ -10,7 +10,7 @@ from .whats_app_send_template_carousel_cards_item_buttons_item import WhatsAppSe
 class WhatsAppSendTemplateCarouselCardsItem(UniversalBaseModel):
     media_url: str = pydantic.Field()
     """
-    HTTPS link to the card's image or video, matching the format of the template's card header. A video must be an MP4.
+    HTTPS link to the card's image (JPG or PNG, up to 5 MB) or video (MP4, up to 16 MB), matching the template's card header. WhatsApp checks the file when the message is sent.
     """
 
     placeholders: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
