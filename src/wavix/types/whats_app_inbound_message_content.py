@@ -25,7 +25,7 @@ class WhatsAppInboundMessageContent(UniversalBaseModel):
     - `location` — A location the person who sent the message shared. Its coordinates aren't returned yet.
     - `contacts` — One or more contact cards. Its details aren't returned yet.
     - `reaction` — An emoji reaction to a message. The emoji isn't returned yet.
-    - `button_reply` — The person who sent the message tapped a button. The button isn't returned yet.
+    - `button_reply` — The person who sent the message tapped a button. The button isn't returned yet. The `whatsapp.message.received` event carries it in `content.button_reply`.
     - `list_reply` — The person who sent the message picked an item from a list. The item isn't returned yet.
     - `flow_response` — The person who sent the message submitted a WhatsApp Flow. The answers aren't returned yet.
     - `unsupported` — Any other kind of message.
