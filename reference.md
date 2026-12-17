@@ -2189,7 +2189,7 @@ client.numbers.update(
 </details>
 
 ## CDRs
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L44-L140">list</a>(...) -> CdrListResponse</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L45-L141">list</a>(...) -> CdrListResponse</code></summary>
 <dl>
 <dd>
 
@@ -2343,7 +2343,7 @@ client.cdrs.list(
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L142-L244">search</a>(...) -> CdrTranscriptionSearchResponse</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L143-L245">search</a>(...) -> CdrTranscriptionSearchResponse</code></summary>
 <dl>
 <dd>
 
@@ -2512,7 +2512,7 @@ Call disposition to filter results.  If omitted, returns only answered
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L246-L289">retranscribe</a>(...) -> SuccessResponse</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L247-L290">retranscribe</a>(...) -> SuccessResponse</code></summary>
 <dl>
 <dd>
 
@@ -2601,7 +2601,7 @@ client.cdrs.retranscribe(
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L291-L322">transcriptions</a>(...) -> CdrTranscriptionResponse</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L292-L323">transcriptions</a>(...) -> CdrTranscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -2674,7 +2674,7 @@ client.cdrs.transcriptions(
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L324-L365">get</a>(...) -> CdrResponse</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L325-L366">get</a>(...) -> CdrResponse</code></summary>
 <dl>
 <dd>
 
@@ -2756,7 +2756,7 @@ client.cdrs.get(
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L367-L463">list_all</a>(...) -> str</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L368-L466">list_all</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -7442,7 +7442,7 @@ client.sms_and_mms.opt_outs.create(
 </details>
 
 ## SmsAndMms Messages
-<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L36-L131">list</a>(...) -> MessageListResponse</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L37-L132">list</a>(...) -> MessageListResponse</code></summary>
 <dl>
 <dd>
 
@@ -7595,7 +7595,7 @@ client.sms_and_mms.messages.list(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L133-L201">send</a>(...) -> SendMessagesResponse</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L134-L202">send</a>(...) -> SendMessagesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7715,7 +7715,7 @@ client.sms_and_mms.messages.send(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L203-L232">get</a>(...) -> MessageResponse</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L204-L233">get</a>(...) -> MessageResponse</code></summary>
 <dl>
 <dd>
 
@@ -7788,7 +7788,7 @@ client.sms_and_mms.messages.get(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L234-L311">list_all</a>(...) -> str</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L235-L314">list_all</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
