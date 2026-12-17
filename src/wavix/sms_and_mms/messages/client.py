@@ -5,6 +5,7 @@ import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
+from ...types.message import Message
 from ...types.message_body import MessageBody
 from ...types.message_delivery_status import MessageDeliveryStatus
 from ...types.message_list_response import MessageListResponse
@@ -243,7 +244,7 @@ class MessagesClient:
         tag: typing.Optional[str] = None,
         message_type: typing.Optional[ListAllMessagesRequestMessageType] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> str:
+    ) -> typing.Iterator[Message]:
         """
         Streams matching SMS and MMS messages as newline-delimited JSON (NDJSON), one message per line, for bulk export.
 
@@ -276,10 +277,10 @@ class MessagesClient:
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
-        Returns
-        -------
-        str
-            Returns an NDJSON stream of messages, one per line.
+        Yields
+        ------
+        typing.Iterator[Message]
+            Returns the matching messages as an NDJSON stream, one message object per line. The example shows one line.
 
         Examples
         --------
@@ -288,7 +289,7 @@ class MessagesClient:
         client = Wavix(
             token="YOUR_TOKEN",
         )
-        client.sms_and_mms.messages.list_all(
+        response = client.sms_and_mms.messages.list_all(
             sent_after="2023-04-10T00:00:00",
             sent_before="2023-04-13T23:59:59",
             type="outbound",
@@ -296,8 +297,10 @@ class MessagesClient:
             to="16419252149",
             tag="campaignX",
         )
+        for chunk in response:
+            yield chunk
         """
-        _response = self._raw_client.list_all(
+        with self._raw_client.list_all(
             type=type,
             sent_after=sent_after,
             sent_before=sent_before,
@@ -307,8 +310,8 @@ class MessagesClient:
             tag=tag,
             message_type=message_type,
             request_options=request_options,
-        )
-        return _response.data
+        ) as r:
+            yield from r.data
 
 
 class AsyncMessagesClient:
@@ -559,7 +562,7 @@ class AsyncMessagesClient:
         tag: typing.Optional[str] = None,
         message_type: typing.Optional[ListAllMessagesRequestMessageType] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> str:
+    ) -> typing.AsyncIterator[Message]:
         """
         Streams matching SMS and MMS messages as newline-delimited JSON (NDJSON), one message per line, for bulk export.
 
@@ -592,10 +595,10 @@ class AsyncMessagesClient:
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
-        Returns
-        -------
-        str
-            Returns an NDJSON stream of messages, one per line.
+        Yields
+        ------
+        typing.AsyncIterator[Message]
+            Returns the matching messages as an NDJSON stream, one message object per line. The example shows one line.
 
         Examples
         --------
@@ -609,7 +612,7 @@ class AsyncMessagesClient:
 
 
         async def main() -> None:
-            await client.sms_and_mms.messages.list_all(
+            response = client.sms_and_mms.messages.list_all(
                 sent_after="2023-04-10T00:00:00",
                 sent_before="2023-04-13T23:59:59",
                 type="outbound",
@@ -617,11 +620,13 @@ class AsyncMessagesClient:
                 to="16419252149",
                 tag="campaignX",
             )
+            async for chunk in response:
+                yield chunk
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.list_all(
+        async with self._raw_client.list_all(
             type=type,
             sent_after=sent_after,
             sent_before=sent_before,
@@ -631,5 +636,6 @@ class AsyncMessagesClient:
             tag=tag,
             message_type=message_type,
             request_options=request_options,
-        )
-        return _response.data
+        ) as r:
+            async for _chunk in r.data:
+                yield _chunk

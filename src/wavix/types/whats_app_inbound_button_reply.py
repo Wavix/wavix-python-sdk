@@ -13,7 +13,7 @@ class WhatsAppInboundButtonReply(UniversalBaseModel):
 
     id: str = pydantic.Field()
     """
-    ID of the tapped button: the `id` or `parameter` you sent, or `card-<k>-button-<j>` for a carousel card's quick reply. Match on it, not on `title`.
+    ID of the tapped button: the `id` or `parameter` you sent, or `card-<k>-button-<j>` for a carousel card's quick reply. Match on it, not on `title`. For a quick reply button whose payload Wavix set on a campaign message, `id` is the button label, because the value that identifies the campaign recipient is reserved for Wavix and is not passed on.
     """
 
     title: str = pydantic.Field()

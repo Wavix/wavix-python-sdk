@@ -8,6 +8,7 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.call_disposition import CallDisposition
+from ..types.cdr import Cdr
 from ..types.cdr_list_response import CdrListResponse
 from ..types.cdr_response import CdrResponse
 from ..types.cdr_transcription_response import CdrTranscriptionResponse
@@ -378,7 +379,7 @@ class CdrsClient:
         page: typing.Optional[int] = None,
         per_page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> str:
+    ) -> typing.Iterator[Cdr]:
         """
         Streams matching call detail records as newline-delimited JSON (NDJSON), one record per line, for bulk export.
 
@@ -417,10 +418,10 @@ class CdrsClient:
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
-        Returns
-        -------
-        str
-            Returns an NDJSON stream of CDRs, one record per line.
+        Yields
+        ------
+        typing.Iterator[Cdr]
+            Returns the matching CDRs as an NDJSON stream, one CDR object per line. The example shows one line.
 
         Examples
         --------
@@ -431,7 +432,7 @@ class CdrsClient:
         client = Wavix(
             token="YOUR_TOKEN",
         )
-        client.cdrs.list_all(
+        response = client.cdrs.list_all(
             from_=datetime.date.fromisoformat(
                 "2023-01-01",
             ),
@@ -446,8 +447,10 @@ class CdrsClient:
             page=1,
             per_page=25,
         )
+        for chunk in response:
+            yield chunk
         """
-        _response = self._raw_client.list_all(
+        with self._raw_client.list_all(
             from_=from_,
             to=to,
             type=type,
@@ -459,8 +462,8 @@ class CdrsClient:
             page=page,
             per_page=per_page,
             request_options=request_options,
-        )
-        return _response.data
+        ) as r:
+            yield from r.data
 
     @property
     def transcription(self):
@@ -863,7 +866,7 @@ class AsyncCdrsClient:
         page: typing.Optional[int] = None,
         per_page: typing.Optional[int] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> str:
+    ) -> typing.AsyncIterator[Cdr]:
         """
         Streams matching call detail records as newline-delimited JSON (NDJSON), one record per line, for bulk export.
 
@@ -902,10 +905,10 @@ class AsyncCdrsClient:
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
-        Returns
-        -------
-        str
-            Returns an NDJSON stream of CDRs, one record per line.
+        Yields
+        ------
+        typing.AsyncIterator[Cdr]
+            Returns the matching CDRs as an NDJSON stream, one CDR object per line. The example shows one line.
 
         Examples
         --------
@@ -920,7 +923,7 @@ class AsyncCdrsClient:
 
 
         async def main() -> None:
-            await client.cdrs.list_all(
+            response = client.cdrs.list_all(
                 from_=datetime.date.fromisoformat(
                     "2023-01-01",
                 ),
@@ -935,11 +938,13 @@ class AsyncCdrsClient:
                 page=1,
                 per_page=25,
             )
+            async for chunk in response:
+                yield chunk
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.list_all(
+        async with self._raw_client.list_all(
             from_=from_,
             to=to,
             type=type,
@@ -951,8 +956,9 @@ class AsyncCdrsClient:
             page=page,
             per_page=per_page,
             request_options=request_options,
-        )
-        return _response.data
+        ) as r:
+            async for _chunk in r.data:
+                yield _chunk
 
     @property
     def transcription(self):

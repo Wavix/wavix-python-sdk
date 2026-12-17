@@ -28,7 +28,7 @@ class WhatsAppSendTemplateButton(UniversalBaseModel):
 
     parameter: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Dynamic value of a `quick_reply`, `url`, or `copy_code` button. Required for those types.
+    Dynamic value of a `quick_reply`, `url`, or `copy_code` button. Required for those types. A `quick_reply` value must not begin with `wvx-ct:`, a prefix reserved for campaign buttons; such a request is rejected.
     """
 
     flow_token: typing.Optional[str] = pydantic.Field(default=None)
