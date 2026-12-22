@@ -686,7 +686,7 @@ client.sip_trunks.list()
 </dl>
 </details>
 
-<details><summary><code>client.sip_trunks.<a href="src/wavix/sip_trunks/client.py#L73-L227">create</a>(...) -> SipTrunkResponse</code></summary>
+<details><summary><code>client.sip_trunks.<a href="src/wavix/sip_trunks/client.py#L73-L228">create</a>(...) -> SipTrunkResponse</code></summary>
 <dl>
 <dd>
 
@@ -728,6 +728,7 @@ client.sip_trunks.create(
     ip_restrict=False,
     didinfo_enabled=True,
     call_restrict=True,
+    cost_limit=True,
     channels_restrict=False,
     rewrite_enabled=True,
     transcription_enabled=True,
@@ -789,6 +790,14 @@ client.sip_trunks.create(
 <dd>
 
 **call_restrict:** `bool` — Indicates whether a maximum call duration limit is enforced for the SIP trunk
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cost_limit:** `bool` — Indicates if the max cost limit for an outbound call limit is activated for the SIP trunk.
     
 </dd>
 </dl>
@@ -859,14 +868,6 @@ Available for `Flex Pro` customers only.
 <dd>
 
 **call_limit:** `typing.Optional[int]` — Maximum call duration for the SIP trunk, in seconds. Must not exceed the maximum duration set for the account. Ignored when `call_restrict` is `false`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**cost_limit:** `typing.Optional[bool]` — Indicates if the max cost limit for an outbound call limit is activated for the SIP trunk.
     
 </dd>
 </dl>
@@ -945,7 +946,7 @@ Available for `Flex Pro` customers only.
 </dl>
 </details>
 
-<details><summary><code>client.sip_trunks.<a href="src/wavix/sip_trunks/client.py#L229-L258">get</a>(...) -> SipTrunkResponse</code></summary>
+<details><summary><code>client.sip_trunks.<a href="src/wavix/sip_trunks/client.py#L230-L259">get</a>(...) -> SipTrunkResponse</code></summary>
 <dl>
 <dd>
 
@@ -1018,7 +1019,7 @@ client.sip_trunks.get(
 </dl>
 </details>
 
-<details><summary><code>client.sip_trunks.<a href="src/wavix/sip_trunks/client.py#L260-L410">update</a>(...) -> SipTrunkResponse</code></summary>
+<details><summary><code>client.sip_trunks.<a href="src/wavix/sip_trunks/client.py#L261-L411">update</a>(...) -> SipTrunkResponse</code></summary>
 <dl>
 <dd>
 
@@ -1276,7 +1277,7 @@ Available for `Flex Pro` customers only.
 </dl>
 </details>
 
-<details><summary><code>client.sip_trunks.<a href="src/wavix/sip_trunks/client.py#L412-L441">delete</a>(...) -> SuccessResponse</code></summary>
+<details><summary><code>client.sip_trunks.<a href="src/wavix/sip_trunks/client.py#L413-L442">delete</a>(...) -> SuccessResponse</code></summary>
 <dl>
 <dd>
 
@@ -7607,7 +7608,7 @@ client.sms_and_mms.messages.list(
 <dl>
 <dd>
 
-Sends an SMS or MMS message. MMS is supported for U.S. numbers only. Track delivery using the returned `message_id` and the message status callback. The recipient must be opted in to receive messages from the account; sending to an opted-out number fails. Each message is charged to the account balance; `charge` in the response shows the amount.
+Sends an SMS or MMS message. MMS is supported for U.S. numbers only. Track delivery using the returned `message_id` and the message status callback. The recipient must be opted in to receive messages from the account; sending to an opted-out number fails. Each message is charged to the account balance; `charge` in the response is `0.0` until the message is sent, so read the amount from the message later.
 </dd>
 </dl>
 </dd>
