@@ -41,7 +41,7 @@ class Message(UniversalBaseModel):
 
     carrier_fees: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Carrier fees for the message in USD.
+    Carrier fees for the message in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, the fees can increase when the delivery receipt arrives.
     """
 
     direction: str = pydantic.Field()
@@ -73,7 +73,7 @@ class Message(UniversalBaseModel):
 
     charge: str = pydantic.Field()
     """
-    Total charge for the message in USD.
+    Total charge for the message in USD. For outbound messages, `0.0` until the message is sent. For SMS to some US carriers, a surcharge can be added when the delivery receipt arrives.
     """
 
     submitted_at: str = pydantic.Field()
