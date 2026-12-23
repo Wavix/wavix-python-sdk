@@ -64,6 +64,11 @@ class WhatsAppMessageListItem(UniversalBaseModel):
     For `outbound` messages, the recipient's phone number. For `inbound`, the phone number of your sender that received it.
     """
 
+    username: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    For `inbound` messages, the WhatsApp username of the sender, when the sender has one. Absent otherwise. It can change, so identify the sender by `from`.
+    """
+
     country: typing.Optional[str] = pydantic.Field(default=None)
     """
     Country of the customer's phone number, as an ISO 3166-1 alpha-2 code, or `null` if the country can't be determined from the number.
