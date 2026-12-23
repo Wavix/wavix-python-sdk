@@ -41,6 +41,11 @@ class WhatsAppMessageReceivedEventData(UniversalBaseModel):
     Name on the contact's WhatsApp profile, or null when the provider doesn't report it.
     """
 
+    username: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    WhatsApp username of the person who sent the message. Present only when the sender has a username. It can change or be removed, so identify the sender by `from`.
+    """
+
     content: WhatsAppInboundContent
     context: typing.Optional[WhatsAppInboundContext] = pydantic.Field(default=None)
     """
