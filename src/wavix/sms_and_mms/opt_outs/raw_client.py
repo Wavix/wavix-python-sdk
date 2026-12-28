@@ -150,7 +150,7 @@ class RawOptOutsClient:
 
     def create(
         self, *, opt_out: OptOut, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[SuccessResponse]:
+    ) -> HttpResponse[typing.Optional[SuccessResponse]]:
         """
         Opts a phone number out of receiving messages from a Sender ID, a 10DLC campaign, or all outbound messages.
 
@@ -163,7 +163,7 @@ class RawOptOutsClient:
 
         Returns
         -------
-        HttpResponse[SuccessResponse]
+        HttpResponse[typing.Optional[SuccessResponse]]
             Returns a success confirmation. The opt-out is created.
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -181,11 +181,13 @@ class RawOptOutsClient:
             omit=OMIT,
         )
         try:
+            if _response is None or not _response.text.strip():
+                return HttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    SuccessResponse,
+                    typing.Optional[SuccessResponse],
                     parse_obj_as(
-                        type_=SuccessResponse,  # type: ignore
+                        type_=typing.Optional[SuccessResponse],  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -379,7 +381,7 @@ class AsyncRawOptOutsClient:
 
     async def create(
         self, *, opt_out: OptOut, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[SuccessResponse]:
+    ) -> AsyncHttpResponse[typing.Optional[SuccessResponse]]:
         """
         Opts a phone number out of receiving messages from a Sender ID, a 10DLC campaign, or all outbound messages.
 
@@ -392,7 +394,7 @@ class AsyncRawOptOutsClient:
 
         Returns
         -------
-        AsyncHttpResponse[SuccessResponse]
+        AsyncHttpResponse[typing.Optional[SuccessResponse]]
             Returns a success confirmation. The opt-out is created.
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -410,11 +412,13 @@ class AsyncRawOptOutsClient:
             omit=OMIT,
         )
         try:
+            if _response is None or not _response.text.strip():
+                return AsyncHttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    SuccessResponse,
+                    typing.Optional[SuccessResponse],
                     parse_obj_as(
-                        type_=SuccessResponse,  # type: ignore
+                        type_=typing.Optional[SuccessResponse],  # type: ignore
                         object_=_response.json(),
                     ),
                 )

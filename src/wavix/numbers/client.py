@@ -113,15 +113,15 @@ class NumbersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SuccessResponse:
         """
-        Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone numbers), but not both.
+        Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone numbers), but not both.
 
         Parameters
         ----------
         ids : typing.Optional[typing.Union[int, typing.Sequence[int]]]
-            Record IDs of the phone numbers to release. Mutually exclusive with `dids`.
+            Record IDs of the phone numbers to release, one `ids[]` per ID. Mutually exclusive with `dids`.
 
         dids : typing.Optional[str]
-            Comma-separated phone numbers to release. Mutually exclusive with `ids`.
+            Comma-separated phone numbers to release. Mutually exclusive with `ids[]`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -443,15 +443,15 @@ class AsyncNumbersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SuccessResponse:
         """
-        Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone numbers), but not both.
+        Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone numbers), but not both.
 
         Parameters
         ----------
         ids : typing.Optional[typing.Union[int, typing.Sequence[int]]]
-            Record IDs of the phone numbers to release. Mutually exclusive with `dids`.
+            Record IDs of the phone numbers to release, one `ids[]` per ID. Mutually exclusive with `dids`.
 
         dids : typing.Optional[str]
-            Comma-separated phone numbers to release. Mutually exclusive with `ids`.
+            Comma-separated phone numbers to release. Mutually exclusive with `ids[]`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

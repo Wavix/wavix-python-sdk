@@ -17,6 +17,7 @@ from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
+from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.call_disposition import CallDisposition
@@ -29,6 +30,7 @@ from ..types.success_response import SuccessResponse
 from ..types.transcription_filter import TranscriptionFilter
 from ..types.transcription_language import TranscriptionLanguage
 from ..types.unauthorized_error_response import UnauthorizedErrorResponse
+from ..types.validation_error_response import ValidationErrorResponse
 from .types.cdr_search_request_type import CdrSearchRequestType
 from pydantic import ValidationError
 
@@ -88,7 +90,7 @@ class RawCdrsClient:
             Page number to retrieve. Default `1`.
 
         per_page : typing.Optional[int]
-            Number of records to return per page. Default `25`.
+            Number of records to return per page. Default `100`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -165,6 +167,17 @@ class RawCdrsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ValidationErrorResponse,
+                        parse_obj_as(
+                            type_=ValidationErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -281,6 +294,17 @@ class RawCdrsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -314,6 +338,17 @@ class RawCdrsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ValidationErrorResponse,
+                        parse_obj_as(
+                            type_=ValidationErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -340,6 +375,7 @@ class RawCdrsClient:
             The unique ID of the call.
 
         language : typing.Optional[TranscriptionLanguage]
+            When `language` is `null` or omitted, the call's own language is used when it has one; otherwise the platform auto-detects the language.
 
         webhook_url : typing.Optional[str]
             Webhook URL to receive status updates.
@@ -658,10 +694,10 @@ class RawCdrsClient:
             Filters CDRs by the unique call ID.
 
         page : typing.Optional[int]
-            Page number to retrieve. Default `1`.
+            Not used. The stream returns every matching call.
 
         per_page : typing.Optional[int]
-            Number of records to return per page. Default `25`.
+            Not used. The stream returns every matching call.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -711,6 +747,17 @@ class RawCdrsClient:
 
                         return HttpResponse(response=_response, data=_iter())
                     _response.read()
+                    if _response.status_code == 400:
+                        raise BadRequestError(
+                            headers=dict(_response.headers),
+                            body=typing.cast(
+                                typing.Any,
+                                parse_obj_as(
+                                    type_=typing.Any,  # type: ignore
+                                    object_=_response.json(),
+                                ),
+                            ),
+                        )
                     if _response.status_code == 401:
                         raise UnauthorizedError(
                             headers=dict(_response.headers),
@@ -802,7 +849,7 @@ class AsyncRawCdrsClient:
             Page number to retrieve. Default `1`.
 
         per_page : typing.Optional[int]
-            Number of records to return per page. Default `25`.
+            Number of records to return per page. Default `100`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -879,6 +926,17 @@ class AsyncRawCdrsClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ValidationErrorResponse,
+                        parse_obj_as(
+                            type_=ValidationErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -995,6 +1053,17 @@ class AsyncRawCdrsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -1028,6 +1097,17 @@ class AsyncRawCdrsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ValidationErrorResponse,
+                        parse_obj_as(
+                            type_=ValidationErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -1054,6 +1134,7 @@ class AsyncRawCdrsClient:
             The unique ID of the call.
 
         language : typing.Optional[TranscriptionLanguage]
+            When `language` is `null` or omitted, the call's own language is used when it has one; otherwise the platform auto-detects the language.
 
         webhook_url : typing.Optional[str]
             Webhook URL to receive status updates.
@@ -1372,10 +1453,10 @@ class AsyncRawCdrsClient:
             Filters CDRs by the unique call ID.
 
         page : typing.Optional[int]
-            Page number to retrieve. Default `1`.
+            Not used. The stream returns every matching call.
 
         per_page : typing.Optional[int]
-            Number of records to return per page. Default `25`.
+            Not used. The stream returns every matching call.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1425,6 +1506,17 @@ class AsyncRawCdrsClient:
 
                         return AsyncHttpResponse(response=_response, data=_iter())
                     await _response.aread()
+                    if _response.status_code == 400:
+                        raise BadRequestError(
+                            headers=dict(_response.headers),
+                            body=typing.cast(
+                                typing.Any,
+                                parse_obj_as(
+                                    type_=typing.Any,  # type: ignore
+                                    object_=_response.json(),
+                                ),
+                            ),
+                        )
                     if _response.status_code == 401:
                         raise UnauthorizedError(
                             headers=dict(_response.headers),

@@ -4,6 +4,12 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .sub_organization_response_default_destinations_dlr_endpoint import (
+    SubOrganizationResponseDefaultDestinationsDlrEndpoint,
+)
+from .sub_organization_response_default_destinations_sms_endpoint import (
+    SubOrganizationResponseDefaultDestinationsSmsEndpoint,
+)
 
 
 class SubOrganizationResponseDefaultDestinations(UniversalBaseModel):
@@ -11,14 +17,14 @@ class SubOrganizationResponseDefaultDestinations(UniversalBaseModel):
     Default webhook URLs for inbound messages and delivery reports.
     """
 
-    sms_endpoint: str = pydantic.Field()
+    sms_endpoint: SubOrganizationResponseDefaultDestinationsSmsEndpoint = pydantic.Field()
     """
-    Inbound messages webhook URL.
+    Inbound messages webhook URL. An empty string means the URL isn't set.
     """
 
-    dlr_endpoint: str = pydantic.Field()
+    dlr_endpoint: SubOrganizationResponseDefaultDestinationsDlrEndpoint = pydantic.Field()
     """
-    Delivery report webhook URL.
+    Delivery report webhook URL. An empty string means the URL isn't set.
     """
 
     if IS_PYDANTIC_V2:

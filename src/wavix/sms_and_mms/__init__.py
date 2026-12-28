@@ -7,11 +7,18 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from . import messages, opt_outs, sender_ids
-    from .messages import ListAllMessagesRequestMessageType, ListMessagesRequestMessageType
+    from .messages import (
+        ListAllMessagesRequestMessageType,
+        ListAllMessagesRequestType,
+        ListMessagesRequestMessageType,
+        ListMessagesRequestType,
+    )
     from .sender_ids import SenderIdCreateRequestMonthlyVolume, SenderIdCreateRequestUsecase
 _dynamic_imports: typing.Dict[str, str] = {
     "ListAllMessagesRequestMessageType": ".messages",
+    "ListAllMessagesRequestType": ".messages",
     "ListMessagesRequestMessageType": ".messages",
+    "ListMessagesRequestType": ".messages",
     "SenderIdCreateRequestMonthlyVolume": ".sender_ids",
     "SenderIdCreateRequestUsecase": ".sender_ids",
     "messages": ".messages",
@@ -43,7 +50,9 @@ def __dir__():
 
 __all__ = [
     "ListAllMessagesRequestMessageType",
+    "ListAllMessagesRequestType",
     "ListMessagesRequestMessageType",
+    "ListMessagesRequestType",
     "SenderIdCreateRequestMonthlyVolume",
     "SenderIdCreateRequestUsecase",
     "messages",

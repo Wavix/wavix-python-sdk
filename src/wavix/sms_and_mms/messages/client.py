@@ -13,7 +13,9 @@ from ...types.message_response import MessageResponse
 from ...types.send_messages_response import SendMessagesResponse
 from .raw_client import AsyncRawMessagesClient, RawMessagesClient
 from .types.list_all_messages_request_message_type import ListAllMessagesRequestMessageType
+from .types.list_all_messages_request_type import ListAllMessagesRequestType
 from .types.list_messages_request_message_type import ListMessagesRequestMessageType
+from .types.list_messages_request_type import ListMessagesRequestType
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -37,7 +39,7 @@ class MessagesClient:
     def list(
         self,
         *,
-        type: str,
+        type: ListMessagesRequestType,
         sent_after: typing.Optional[dt.date] = None,
         sent_before: typing.Optional[dt.date] = None,
         from_: typing.Optional[str] = None,
@@ -54,7 +56,7 @@ class MessagesClient:
 
         Parameters
         ----------
-        type : str
+        type : ListMessagesRequestType
             Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
 
         sent_after : typing.Optional[dt.date]
@@ -108,7 +110,7 @@ class MessagesClient:
             sent_before=datetime.date.fromisoformat(
                 "2023-04-13",
             ),
-            type="outbound",
+            type="inbound",
             from_="15072429497",
             to="16419252149",
             tag="campaignX",
@@ -235,7 +237,7 @@ class MessagesClient:
     def list_all(
         self,
         *,
-        type: str,
+        type: ListAllMessagesRequestType,
         sent_after: typing.Optional[str] = None,
         sent_before: typing.Optional[str] = None,
         from_: typing.Optional[str] = None,
@@ -250,7 +252,7 @@ class MessagesClient:
 
         Parameters
         ----------
-        type : str
+        type : ListAllMessagesRequestType
             Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
 
         sent_after : typing.Optional[str]
@@ -292,7 +294,7 @@ class MessagesClient:
         response = client.sms_and_mms.messages.list_all(
             sent_after="2023-04-10T00:00:00",
             sent_before="2023-04-13T23:59:59",
-            type="outbound",
+            type="inbound",
             from_="15072429497",
             to="16419252149",
             tag="campaignX",
@@ -332,7 +334,7 @@ class AsyncMessagesClient:
     async def list(
         self,
         *,
-        type: str,
+        type: ListMessagesRequestType,
         sent_after: typing.Optional[dt.date] = None,
         sent_before: typing.Optional[dt.date] = None,
         from_: typing.Optional[str] = None,
@@ -349,7 +351,7 @@ class AsyncMessagesClient:
 
         Parameters
         ----------
-        type : str
+        type : ListMessagesRequestType
             Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
 
         sent_after : typing.Optional[dt.date]
@@ -407,7 +409,7 @@ class AsyncMessagesClient:
                 sent_before=datetime.date.fromisoformat(
                     "2023-04-13",
                 ),
-                type="outbound",
+                type="inbound",
                 from_="15072429497",
                 to="16419252149",
                 tag="campaignX",
@@ -553,7 +555,7 @@ class AsyncMessagesClient:
     async def list_all(
         self,
         *,
-        type: str,
+        type: ListAllMessagesRequestType,
         sent_after: typing.Optional[str] = None,
         sent_before: typing.Optional[str] = None,
         from_: typing.Optional[str] = None,
@@ -568,7 +570,7 @@ class AsyncMessagesClient:
 
         Parameters
         ----------
-        type : str
+        type : ListAllMessagesRequestType
             Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
 
         sent_after : typing.Optional[str]
@@ -615,7 +617,7 @@ class AsyncMessagesClient:
             response = client.sms_and_mms.messages.list_all(
                 sent_after="2023-04-10T00:00:00",
                 sent_before="2023-04-13T23:59:59",
-                type="outbound",
+                type="inbound",
                 from_="15072429497",
                 to="16419252149",
                 tag="campaignX",

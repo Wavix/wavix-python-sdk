@@ -149,15 +149,15 @@ class RawNumbersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[SuccessResponse]:
         """
-        Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone numbers), but not both.
+        Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone numbers), but not both.
 
         Parameters
         ----------
         ids : typing.Optional[typing.Union[int, typing.Sequence[int]]]
-            Record IDs of the phone numbers to release. Mutually exclusive with `dids`.
+            Record IDs of the phone numbers to release, one `ids[]` per ID. Mutually exclusive with `dids`.
 
         dids : typing.Optional[str]
-            Comma-separated phone numbers to release. Mutually exclusive with `ids`.
+            Comma-separated phone numbers to release. Mutually exclusive with `ids[]`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -171,7 +171,7 @@ class RawNumbersClient:
             "v1/numbers",
             method="DELETE",
             params={
-                "ids": ids,
+                "ids[]": ids,
                 "dids": dids,
             },
             request_options=request_options,
@@ -186,6 +186,17 @@ class RawNumbersClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -356,6 +367,17 @@ class RawNumbersClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -741,15 +763,15 @@ class AsyncRawNumbersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[SuccessResponse]:
         """
-        Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone numbers), but not both.
+        Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone numbers), but not both.
 
         Parameters
         ----------
         ids : typing.Optional[typing.Union[int, typing.Sequence[int]]]
-            Record IDs of the phone numbers to release. Mutually exclusive with `dids`.
+            Record IDs of the phone numbers to release, one `ids[]` per ID. Mutually exclusive with `dids`.
 
         dids : typing.Optional[str]
-            Comma-separated phone numbers to release. Mutually exclusive with `ids`.
+            Comma-separated phone numbers to release. Mutually exclusive with `ids[]`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -763,7 +785,7 @@ class AsyncRawNumbersClient:
             "v1/numbers",
             method="DELETE",
             params={
-                "ids": ids,
+                "ids[]": ids,
                 "dids": dids,
             },
             request_options=request_options,
@@ -778,6 +800,17 @@ class AsyncRawNumbersClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -948,6 +981,17 @@ class AsyncRawNumbersClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

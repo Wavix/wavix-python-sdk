@@ -48,6 +48,7 @@ if typing.TYPE_CHECKING:
     from .cdr import Cdr
     from .cdr_list_response import CdrListResponse
     from .cdr_response import CdrResponse
+    from .cdr_search_error_response import CdrSearchErrorResponse
     from .cdr_transcription_completed_webhook import CdrTranscriptionCompletedWebhook
     from .cdr_transcription_completed_webhook_status import CdrTranscriptionCompletedWebhookStatus
     from .cdr_transcription_response import CdrTranscriptionResponse
@@ -134,9 +135,33 @@ if typing.TYPE_CHECKING:
     )
     from .sub_organization_response import SubOrganizationResponse
     from .sub_organization_response_default_destinations import SubOrganizationResponseDefaultDestinations
+    from .sub_organization_response_default_destinations_dlr_endpoint import (
+        SubOrganizationResponseDefaultDestinationsDlrEndpoint,
+    )
+    from .sub_organization_response_default_destinations_dlr_endpoint_one import (
+        SubOrganizationResponseDefaultDestinationsDlrEndpointOne,
+    )
+    from .sub_organization_response_default_destinations_sms_endpoint import (
+        SubOrganizationResponseDefaultDestinationsSmsEndpoint,
+    )
+    from .sub_organization_response_default_destinations_sms_endpoint_one import (
+        SubOrganizationResponseDefaultDestinationsSmsEndpointOne,
+    )
     from .sub_organization_response_status import SubOrganizationResponseStatus
     from .sub_organization_with_secret import SubOrganizationWithSecret
     from .sub_organization_with_secret_default_destinations import SubOrganizationWithSecretDefaultDestinations
+    from .sub_organization_with_secret_default_destinations_dlr_endpoint import (
+        SubOrganizationWithSecretDefaultDestinationsDlrEndpoint,
+    )
+    from .sub_organization_with_secret_default_destinations_dlr_endpoint_one import (
+        SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne,
+    )
+    from .sub_organization_with_secret_default_destinations_sms_endpoint import (
+        SubOrganizationWithSecretDefaultDestinationsSmsEndpoint,
+    )
+    from .sub_organization_with_secret_default_destinations_sms_endpoint_one import (
+        SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne,
+    )
     from .sub_organization_with_secret_status import SubOrganizationWithSecretStatus
     from .submit_file_transcription_response import SubmitFileTranscriptionResponse
     from .success_response import SuccessResponse
@@ -200,6 +225,8 @@ if typing.TYPE_CHECKING:
     from .unprocessable_entity_error_body import UnprocessableEntityErrorBody
     from .validation_error_response import ValidationErrorResponse
     from .voice_campaign_create_request import VoiceCampaignCreateRequest
+    from .voice_campaign_error_response import VoiceCampaignErrorResponse
+    from .voice_campaign_error_response_message import VoiceCampaignErrorResponseMessage
     from .voice_campaign_response import VoiceCampaignResponse
     from .voice_campaigns_create_response import VoiceCampaignsCreateResponse
     from .voice_campaigns_create_response_voice_campaign import VoiceCampaignsCreateResponseVoiceCampaign
@@ -314,8 +341,25 @@ if typing.TYPE_CHECKING:
     from .whats_app_send_media import WhatsAppSendMedia
     from .whats_app_send_reply_button import WhatsAppSendReplyButton
     from .whats_app_send_template import WhatsAppSendTemplate
-    from .whats_app_send_template_button import WhatsAppSendTemplateButton
-    from .whats_app_send_template_button_type import WhatsAppSendTemplateButtonType
+    from .whats_app_send_template_button import (
+        WhatsAppSendTemplateButton,
+        WhatsAppSendTemplateButton_Catalog,
+        WhatsAppSendTemplateButton_CopyCode,
+        WhatsAppSendTemplateButton_Flow,
+        WhatsAppSendTemplateButton_MultiProduct,
+        WhatsAppSendTemplateButton_OrderDetails,
+        WhatsAppSendTemplateButton_QuickReply,
+        WhatsAppSendTemplateButton_Url,
+        WhatsAppSendTemplateButton_VoiceCall,
+    )
+    from .whats_app_send_template_button_catalog import WhatsAppSendTemplateButtonCatalog
+    from .whats_app_send_template_button_copy_code import WhatsAppSendTemplateButtonCopyCode
+    from .whats_app_send_template_button_flow import WhatsAppSendTemplateButtonFlow
+    from .whats_app_send_template_button_multi_product import WhatsAppSendTemplateButtonMultiProduct
+    from .whats_app_send_template_button_order_details import WhatsAppSendTemplateButtonOrderDetails
+    from .whats_app_send_template_button_quick_reply import WhatsAppSendTemplateButtonQuickReply
+    from .whats_app_send_template_button_url import WhatsAppSendTemplateButtonUrl
+    from .whats_app_send_template_button_voice_call import WhatsAppSendTemplateButtonVoiceCall
     from .whats_app_send_template_carousel import WhatsAppSendTemplateCarousel
     from .whats_app_send_template_carousel_cards_item import WhatsAppSendTemplateCarouselCardsItem
     from .whats_app_send_template_carousel_cards_item_buttons_item import (
@@ -324,8 +368,21 @@ if typing.TYPE_CHECKING:
     from .whats_app_send_template_carousel_cards_item_buttons_item_type import (
         WhatsAppSendTemplateCarouselCardsItemButtonsItemType,
     )
-    from .whats_app_send_template_header import WhatsAppSendTemplateHeader
-    from .whats_app_send_template_header_type import WhatsAppSendTemplateHeaderType
+    from .whats_app_send_template_header import (
+        WhatsAppSendTemplateHeader,
+        WhatsAppSendTemplateHeader_Document,
+        WhatsAppSendTemplateHeader_Image,
+        WhatsAppSendTemplateHeader_Location,
+        WhatsAppSendTemplateHeader_Text,
+        WhatsAppSendTemplateHeader_TextNamedParameters,
+        WhatsAppSendTemplateHeader_Video,
+    )
+    from .whats_app_send_template_header_document import WhatsAppSendTemplateHeaderDocument
+    from .whats_app_send_template_header_image import WhatsAppSendTemplateHeaderImage
+    from .whats_app_send_template_header_location import WhatsAppSendTemplateHeaderLocation
+    from .whats_app_send_template_header_text import WhatsAppSendTemplateHeaderText
+    from .whats_app_send_template_header_text_named_parameters import WhatsAppSendTemplateHeaderTextNamedParameters
+    from .whats_app_send_template_header_video import WhatsAppSendTemplateHeaderVideo
     from .whats_app_send_text_content import WhatsAppSendTextContent
     from .whats_app_send_video_content import WhatsAppSendVideoContent
     from .whats_app_sender import WhatsAppSender
@@ -494,6 +551,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Cdr": ".cdr",
     "CdrListResponse": ".cdr_list_response",
     "CdrResponse": ".cdr_response",
+    "CdrSearchErrorResponse": ".cdr_search_error_response",
     "CdrTranscriptionCompletedWebhook": ".cdr_transcription_completed_webhook",
     "CdrTranscriptionCompletedWebhookStatus": ".cdr_transcription_completed_webhook_status",
     "CdrTranscriptionResponse": ".cdr_transcription_response",
@@ -578,9 +636,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SubAccountsTransactionsListResponseTransactionsItem": ".sub_accounts_transactions_list_response_transactions_item",
     "SubOrganizationResponse": ".sub_organization_response",
     "SubOrganizationResponseDefaultDestinations": ".sub_organization_response_default_destinations",
+    "SubOrganizationResponseDefaultDestinationsDlrEndpoint": ".sub_organization_response_default_destinations_dlr_endpoint",
+    "SubOrganizationResponseDefaultDestinationsDlrEndpointOne": ".sub_organization_response_default_destinations_dlr_endpoint_one",
+    "SubOrganizationResponseDefaultDestinationsSmsEndpoint": ".sub_organization_response_default_destinations_sms_endpoint",
+    "SubOrganizationResponseDefaultDestinationsSmsEndpointOne": ".sub_organization_response_default_destinations_sms_endpoint_one",
     "SubOrganizationResponseStatus": ".sub_organization_response_status",
     "SubOrganizationWithSecret": ".sub_organization_with_secret",
     "SubOrganizationWithSecretDefaultDestinations": ".sub_organization_with_secret_default_destinations",
+    "SubOrganizationWithSecretDefaultDestinationsDlrEndpoint": ".sub_organization_with_secret_default_destinations_dlr_endpoint",
+    "SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne": ".sub_organization_with_secret_default_destinations_dlr_endpoint_one",
+    "SubOrganizationWithSecretDefaultDestinationsSmsEndpoint": ".sub_organization_with_secret_default_destinations_sms_endpoint",
+    "SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne": ".sub_organization_with_secret_default_destinations_sms_endpoint_one",
     "SubOrganizationWithSecretStatus": ".sub_organization_with_secret_status",
     "SubmitFileTranscriptionResponse": ".submit_file_transcription_response",
     "SuccessResponse": ".success_response",
@@ -642,6 +708,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UnprocessableEntityErrorBody": ".unprocessable_entity_error_body",
     "ValidationErrorResponse": ".validation_error_response",
     "VoiceCampaignCreateRequest": ".voice_campaign_create_request",
+    "VoiceCampaignErrorResponse": ".voice_campaign_error_response",
+    "VoiceCampaignErrorResponseMessage": ".voice_campaign_error_response_message",
     "VoiceCampaignResponse": ".voice_campaign_response",
     "VoiceCampaignsCreateResponse": ".voice_campaigns_create_response",
     "VoiceCampaignsCreateResponseVoiceCampaign": ".voice_campaigns_create_response_voice_campaign",
@@ -751,13 +819,39 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WhatsAppSendReplyButton": ".whats_app_send_reply_button",
     "WhatsAppSendTemplate": ".whats_app_send_template",
     "WhatsAppSendTemplateButton": ".whats_app_send_template_button",
-    "WhatsAppSendTemplateButtonType": ".whats_app_send_template_button_type",
+    "WhatsAppSendTemplateButtonCatalog": ".whats_app_send_template_button_catalog",
+    "WhatsAppSendTemplateButtonCopyCode": ".whats_app_send_template_button_copy_code",
+    "WhatsAppSendTemplateButtonFlow": ".whats_app_send_template_button_flow",
+    "WhatsAppSendTemplateButtonMultiProduct": ".whats_app_send_template_button_multi_product",
+    "WhatsAppSendTemplateButtonOrderDetails": ".whats_app_send_template_button_order_details",
+    "WhatsAppSendTemplateButtonQuickReply": ".whats_app_send_template_button_quick_reply",
+    "WhatsAppSendTemplateButtonUrl": ".whats_app_send_template_button_url",
+    "WhatsAppSendTemplateButtonVoiceCall": ".whats_app_send_template_button_voice_call",
+    "WhatsAppSendTemplateButton_Catalog": ".whats_app_send_template_button",
+    "WhatsAppSendTemplateButton_CopyCode": ".whats_app_send_template_button",
+    "WhatsAppSendTemplateButton_Flow": ".whats_app_send_template_button",
+    "WhatsAppSendTemplateButton_MultiProduct": ".whats_app_send_template_button",
+    "WhatsAppSendTemplateButton_OrderDetails": ".whats_app_send_template_button",
+    "WhatsAppSendTemplateButton_QuickReply": ".whats_app_send_template_button",
+    "WhatsAppSendTemplateButton_Url": ".whats_app_send_template_button",
+    "WhatsAppSendTemplateButton_VoiceCall": ".whats_app_send_template_button",
     "WhatsAppSendTemplateCarousel": ".whats_app_send_template_carousel",
     "WhatsAppSendTemplateCarouselCardsItem": ".whats_app_send_template_carousel_cards_item",
     "WhatsAppSendTemplateCarouselCardsItemButtonsItem": ".whats_app_send_template_carousel_cards_item_buttons_item",
     "WhatsAppSendTemplateCarouselCardsItemButtonsItemType": ".whats_app_send_template_carousel_cards_item_buttons_item_type",
     "WhatsAppSendTemplateHeader": ".whats_app_send_template_header",
-    "WhatsAppSendTemplateHeaderType": ".whats_app_send_template_header_type",
+    "WhatsAppSendTemplateHeaderDocument": ".whats_app_send_template_header_document",
+    "WhatsAppSendTemplateHeaderImage": ".whats_app_send_template_header_image",
+    "WhatsAppSendTemplateHeaderLocation": ".whats_app_send_template_header_location",
+    "WhatsAppSendTemplateHeaderText": ".whats_app_send_template_header_text",
+    "WhatsAppSendTemplateHeaderTextNamedParameters": ".whats_app_send_template_header_text_named_parameters",
+    "WhatsAppSendTemplateHeaderVideo": ".whats_app_send_template_header_video",
+    "WhatsAppSendTemplateHeader_Document": ".whats_app_send_template_header",
+    "WhatsAppSendTemplateHeader_Image": ".whats_app_send_template_header",
+    "WhatsAppSendTemplateHeader_Location": ".whats_app_send_template_header",
+    "WhatsAppSendTemplateHeader_Text": ".whats_app_send_template_header",
+    "WhatsAppSendTemplateHeader_TextNamedParameters": ".whats_app_send_template_header",
+    "WhatsAppSendTemplateHeader_Video": ".whats_app_send_template_header",
     "WhatsAppSendTextContent": ".whats_app_send_text_content",
     "WhatsAppSendVideoContent": ".whats_app_send_video_content",
     "WhatsAppSender": ".whats_app_sender",
@@ -934,6 +1028,7 @@ __all__ = [
     "Cdr",
     "CdrListResponse",
     "CdrResponse",
+    "CdrSearchErrorResponse",
     "CdrTranscriptionCompletedWebhook",
     "CdrTranscriptionCompletedWebhookStatus",
     "CdrTranscriptionResponse",
@@ -1018,9 +1113,17 @@ __all__ = [
     "SubAccountsTransactionsListResponseTransactionsItem",
     "SubOrganizationResponse",
     "SubOrganizationResponseDefaultDestinations",
+    "SubOrganizationResponseDefaultDestinationsDlrEndpoint",
+    "SubOrganizationResponseDefaultDestinationsDlrEndpointOne",
+    "SubOrganizationResponseDefaultDestinationsSmsEndpoint",
+    "SubOrganizationResponseDefaultDestinationsSmsEndpointOne",
     "SubOrganizationResponseStatus",
     "SubOrganizationWithSecret",
     "SubOrganizationWithSecretDefaultDestinations",
+    "SubOrganizationWithSecretDefaultDestinationsDlrEndpoint",
+    "SubOrganizationWithSecretDefaultDestinationsDlrEndpointOne",
+    "SubOrganizationWithSecretDefaultDestinationsSmsEndpoint",
+    "SubOrganizationWithSecretDefaultDestinationsSmsEndpointOne",
     "SubOrganizationWithSecretStatus",
     "SubmitFileTranscriptionResponse",
     "SuccessResponse",
@@ -1082,6 +1185,8 @@ __all__ = [
     "UnprocessableEntityErrorBody",
     "ValidationErrorResponse",
     "VoiceCampaignCreateRequest",
+    "VoiceCampaignErrorResponse",
+    "VoiceCampaignErrorResponseMessage",
     "VoiceCampaignResponse",
     "VoiceCampaignsCreateResponse",
     "VoiceCampaignsCreateResponseVoiceCampaign",
@@ -1191,13 +1296,39 @@ __all__ = [
     "WhatsAppSendReplyButton",
     "WhatsAppSendTemplate",
     "WhatsAppSendTemplateButton",
-    "WhatsAppSendTemplateButtonType",
+    "WhatsAppSendTemplateButtonCatalog",
+    "WhatsAppSendTemplateButtonCopyCode",
+    "WhatsAppSendTemplateButtonFlow",
+    "WhatsAppSendTemplateButtonMultiProduct",
+    "WhatsAppSendTemplateButtonOrderDetails",
+    "WhatsAppSendTemplateButtonQuickReply",
+    "WhatsAppSendTemplateButtonUrl",
+    "WhatsAppSendTemplateButtonVoiceCall",
+    "WhatsAppSendTemplateButton_Catalog",
+    "WhatsAppSendTemplateButton_CopyCode",
+    "WhatsAppSendTemplateButton_Flow",
+    "WhatsAppSendTemplateButton_MultiProduct",
+    "WhatsAppSendTemplateButton_OrderDetails",
+    "WhatsAppSendTemplateButton_QuickReply",
+    "WhatsAppSendTemplateButton_Url",
+    "WhatsAppSendTemplateButton_VoiceCall",
     "WhatsAppSendTemplateCarousel",
     "WhatsAppSendTemplateCarouselCardsItem",
     "WhatsAppSendTemplateCarouselCardsItemButtonsItem",
     "WhatsAppSendTemplateCarouselCardsItemButtonsItemType",
     "WhatsAppSendTemplateHeader",
-    "WhatsAppSendTemplateHeaderType",
+    "WhatsAppSendTemplateHeaderDocument",
+    "WhatsAppSendTemplateHeaderImage",
+    "WhatsAppSendTemplateHeaderLocation",
+    "WhatsAppSendTemplateHeaderText",
+    "WhatsAppSendTemplateHeaderTextNamedParameters",
+    "WhatsAppSendTemplateHeaderVideo",
+    "WhatsAppSendTemplateHeader_Document",
+    "WhatsAppSendTemplateHeader_Image",
+    "WhatsAppSendTemplateHeader_Location",
+    "WhatsAppSendTemplateHeader_Text",
+    "WhatsAppSendTemplateHeader_TextNamedParameters",
+    "WhatsAppSendTemplateHeader_Video",
     "WhatsAppSendTextContent",
     "WhatsAppSendVideoContent",
     "WhatsAppSender",

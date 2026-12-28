@@ -15,7 +15,7 @@ class WhatsAppTemplateCreateRequest(UniversalBaseModel):
 
     name: str = pydantic.Field()
     """
-    Template name, made of lowercase letters, digits, and underscores, up to 512 characters.
+    Template name, made of letters, digits, and underscores, up to 512 characters. The API stores the name in lowercase.
     """
 
     language: str = pydantic.Field()

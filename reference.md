@@ -1773,7 +1773,7 @@ client.numbers.list(
 <dl>
 <dd>
 
-Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone numbers), but not both.
+Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone numbers), but not both.
 </dd>
 </dl>
 </dd>
@@ -1814,7 +1814,7 @@ client.numbers.delete(
 <dl>
 <dd>
 
-**ids:** `typing.Optional[typing.Union[int, typing.Sequence[int]]]` — Record IDs of the phone numbers to release. Mutually exclusive with `dids`.
+**ids:** `typing.Optional[typing.Union[int, typing.Sequence[int]]]` — Record IDs of the phone numbers to release, one `ids[]` per ID. Mutually exclusive with `dids`.
     
 </dd>
 </dl>
@@ -1822,7 +1822,7 @@ client.numbers.delete(
 <dl>
 <dd>
 
-**dids:** `typing.Optional[str]` — Comma-separated phone numbers to release. Mutually exclusive with `ids`.
+**dids:** `typing.Optional[str]` — Comma-separated phone numbers to release. Mutually exclusive with `ids[]`.
     
 </dd>
 </dl>
@@ -2324,7 +2324,7 @@ client.cdrs.list(
 <dl>
 <dd>
 
-**per_page:** `typing.Optional[int]` — Number of records to return per page. Default `25`.
+**per_page:** `typing.Optional[int]` — Number of records to return per page. Default `100`.
     
 </dd>
 </dl>
@@ -2513,7 +2513,7 @@ Call disposition to filter results.  If omitted, returns only answered
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L247-L290">retranscribe</a>(...) -> SuccessResponse</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L247-L291">retranscribe</a>(...) -> SuccessResponse</code></summary>
 <dl>
 <dd>
 
@@ -2574,7 +2574,7 @@ client.cdrs.retranscribe(
 <dl>
 <dd>
 
-**language:** `typing.Optional[TranscriptionLanguage]` 
+**language:** `typing.Optional[TranscriptionLanguage]` — When `language` is `null` or omitted, the call's own language is used when it has one; otherwise the platform auto-detects the language.
     
 </dd>
 </dl>
@@ -2602,7 +2602,7 @@ client.cdrs.retranscribe(
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L292-L323">transcriptions</a>(...) -> CdrTranscriptionResponse</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L293-L324">transcriptions</a>(...) -> CdrTranscriptionResponse</code></summary>
 <dl>
 <dd>
 
@@ -2675,7 +2675,7 @@ client.cdrs.transcriptions(
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L325-L366">get</a>(...) -> CdrResponse</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L326-L367">get</a>(...) -> CdrResponse</code></summary>
 <dl>
 <dd>
 
@@ -2757,7 +2757,7 @@ client.cdrs.get(
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L368-L466">list_all</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.cdrs.<a href="src/wavix/cdrs/client.py#L369-L467">list_all</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -2802,7 +2802,7 @@ client.cdrs.list_all(
     sip_trunk="12321",
     uuid_="99df5ffd-962a-410f-bcce-d08f1f7f328c",
     page=1,
-    per_page=25,
+    per_page=100,
 )
 
 ```
@@ -2883,7 +2883,7 @@ client.cdrs.list_all(
 <dl>
 <dd>
 
-**page:** `typing.Optional[int]` — Page number to retrieve. Default `1`.
+**page:** `typing.Optional[int]` — Not used. The stream returns every matching call.
     
 </dd>
 </dl>
@@ -2891,7 +2891,7 @@ client.cdrs.list_all(
 <dl>
 <dd>
 
-**per_page:** `typing.Optional[int]` — Number of records to return per page. Default `25`.
+**per_page:** `typing.Optional[int]` — Not used. The stream returns every matching call.
     
 </dd>
 </dl>
@@ -3012,7 +3012,7 @@ client.call_recording.list(
 <dl>
 <dd>
 
-**sip_trunks:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filters recordings of outbound calls placed through the listed SIP trunk logins.
+**sip_trunks:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Filters recordings of outbound calls placed through the listed SIP trunk logins, one `sip_trunks[]` per login.
     
 </dd>
 </dl>
@@ -3343,7 +3343,7 @@ client.speech_analytics.create(
 <dl>
 <dd>
 
-**callback_url:** `str` — URL that receives the POST callback when transcription completes.
+**callback_url:** `str` — URL that receives the POST callback when transcription completes. Must be an `http` or `https` URL.
     
 </dd>
 </dl>
@@ -3506,7 +3506,7 @@ client.speech_analytics.retranscribe(
 <dl>
 <dd>
 
-**callback_url:** `str` — Callback URL for transcription status updates.
+**callback_url:** `str` — Callback URL for transcription status updates. Must be an `http` or `https` URL.
     
 </dd>
 </dl>
@@ -4838,7 +4838,7 @@ client.link_shortener.create(
 <dl>
 <dd>
 
-**phone:** `typing.Optional[str]` — Phone number the short link is associated with, in E.164 format (without the leading `+`). Used to attribute click metrics returned by short link metrics list.
+**phone:** `typing.Optional[str]` — Phone number the short link is associated with, in E.164 format. The leading `+` is optional. Used to attribute click metrics returned by short link metrics list.
     
 </dd>
 </dl>
@@ -6984,7 +6984,7 @@ client.sms_and_mms.sender_ids.list()
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.sender_ids.<a href="src/wavix/sms_and_mms/sender_ids/client.py#L61-L125">create</a>(...) -> SenderIdDetails</code></summary>
+<details><summary><code>client.sms_and_mms.sender_ids.<a href="src/wavix/sms_and_mms/sender_ids/client.py#L61-L126">create</a>(...) -> SenderIdDetails</code></summary>
 <dl>
 <dd>
 
@@ -7026,6 +7026,10 @@ client.sms_and_mms.sender_ids.create(
         "countries"
     ],
     usecase="transactional",
+    samples=[
+        "Sample message 1",
+        "Sample message 2"
+    ],
 )
 
 ```
@@ -7042,7 +7046,7 @@ client.sms_and_mms.sender_ids.create(
 <dl>
 <dd>
 
-**sender_id:** `str` — Sender ID name. Can be either an alphanumeric string or a  phone number.
+**sender_id:** `str` — Sender ID name. For an alphanumeric Sender ID, 3 to 11 letters, digits, spaces, and `+ _ & -`, with at least one letter and no leading space. For a numeric one, a purchased SMS-enabled number, digits only.
     
 </dd>
 </dl>
@@ -7074,7 +7078,7 @@ client.sms_and_mms.sender_ids.create(
 <dl>
 <dd>
 
-**monthly_volume:** `typing.Optional[SenderIdCreateRequestMonthlyVolume]` — Expected number of messages sent per month from the Sender ID. One of `1-1000`, `1001-20000`, `20001-50000`, `50001-100000`, or `More than 100000`. Each value is the message-count band for the month.
+**samples:** `typing.List[str]` — Examples of the messages you plan to send from the Sender ID, 1 to 3.
     
 </dd>
 </dl>
@@ -7082,7 +7086,7 @@ client.sms_and_mms.sender_ids.create(
 <dl>
 <dd>
 
-**samples:** `typing.Optional[typing.List[str]]` — Message samples.
+**monthly_volume:** `typing.Optional[SenderIdCreateRequestMonthlyVolume]` — Expected number of messages sent per month from the Sender ID. One of `1-1000`, `1001-20000`, `20001-50000`, `50001-100000`, or `More than 100000`. Each value is the message-count band for the month.
     
 </dd>
 </dl>
@@ -7102,7 +7106,7 @@ client.sms_and_mms.sender_ids.create(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.sender_ids.<a href="src/wavix/sms_and_mms/sender_ids/client.py#L127-L156">get</a>(...) -> SenderIdResponse</code></summary>
+<details><summary><code>client.sms_and_mms.sender_ids.<a href="src/wavix/sms_and_mms/sender_ids/client.py#L128-L157">get</a>(...) -> SenderIdResponse</code></summary>
 <dl>
 <dd>
 
@@ -7175,7 +7179,7 @@ client.sms_and_mms.sender_ids.get(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.sender_ids.<a href="src/wavix/sms_and_mms/sender_ids/client.py#L158-L187">delete</a>(...) -> SuccessResponse</code></summary>
+<details><summary><code>client.sms_and_mms.sender_ids.<a href="src/wavix/sms_and_mms/sender_ids/client.py#L159-L188">delete</a>(...) -> SuccessResponse</code></summary>
 <dl>
 <dd>
 
@@ -7366,7 +7370,7 @@ client.sms_and_mms.opt_outs.list(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.opt_outs.<a href="src/wavix/sms_and_mms/opt_outs/client.py#L105-L136">create</a>(...) -> SuccessResponse</code></summary>
+<details><summary><code>client.sms_and_mms.opt_outs.<a href="src/wavix/sms_and_mms/opt_outs/client.py#L105-L138">create</a>(...) -> typing.Optional[SuccessResponse]</code></summary>
 <dl>
 <dd>
 
@@ -7443,7 +7447,7 @@ client.sms_and_mms.opt_outs.create(
 </details>
 
 ## SmsAndMms Messages
-<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L37-L132">list</a>(...) -> MessageListResponse</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L39-L134">list</a>(...) -> MessageListResponse</code></summary>
 <dl>
 <dd>
 
@@ -7482,7 +7486,7 @@ client = Wavix(
 client.sms_and_mms.messages.list(
     sent_after=datetime.date.fromisoformat("2023-04-10"),
     sent_before=datetime.date.fromisoformat("2023-04-13"),
-    type="outbound",
+    type="inbound",
     from_="15072429497",
     to="16419252149",
     tag="campaignX",
@@ -7504,7 +7508,7 @@ client.sms_and_mms.messages.list(
 <dl>
 <dd>
 
-**type:** `str` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
+**type:** `ListMessagesRequestType` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
     
 </dd>
 </dl>
@@ -7596,7 +7600,7 @@ client.sms_and_mms.messages.list(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L134-L202">send</a>(...) -> SendMessagesResponse</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L136-L204">send</a>(...) -> SendMessagesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7716,7 +7720,7 @@ client.sms_and_mms.messages.send(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L204-L233">get</a>(...) -> MessageResponse</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L206-L235">get</a>(...) -> MessageResponse</code></summary>
 <dl>
 <dd>
 
@@ -7789,7 +7793,7 @@ client.sms_and_mms.messages.get(
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L235-L314">list_all</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="src/wavix/sms_and_mms/messages/client.py#L237-L316">list_all</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -7827,7 +7831,7 @@ client = Wavix(
 client.sms_and_mms.messages.list_all(
     sent_after="2023-04-10T00:00:00",
     sent_before="2023-04-13T23:59:59",
-    type="outbound",
+    type="inbound",
     from_="15072429497",
     to="16419252149",
     tag="campaignX",
@@ -7847,7 +7851,7 @@ client.sms_and_mms.messages.list_all(
 <dl>
 <dd>
 
-**type:** `str` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
+**type:** `ListAllMessagesRequestType` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
     
 </dd>
 </dl>

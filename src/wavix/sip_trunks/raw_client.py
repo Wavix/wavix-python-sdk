@@ -79,6 +79,17 @@ class RawSipTrunksClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -233,7 +244,7 @@ class RawSipTrunksClient:
                 "ip_restrict": ip_restrict,
                 "allowed_ips": convert_and_respect_annotation_metadata(
                     object_=allowed_ips,
-                    annotation=typing.Optional[typing.Sequence[SipTrunkCreateRequestAllowedIpsItem]],
+                    annotation=typing.Sequence[SipTrunkCreateRequestAllowedIpsItem],
                     direction="write",
                 ),
                 "didinfo_enabled": didinfo_enabled,
@@ -535,7 +546,7 @@ class RawSipTrunksClient:
                 "ip_restrict": ip_restrict,
                 "allowed_ips": convert_and_respect_annotation_metadata(
                     object_=allowed_ips,
-                    annotation=typing.Optional[typing.Sequence[SipTrunkUpdateRequestAllowedIpsItem]],
+                    annotation=typing.Sequence[SipTrunkUpdateRequestAllowedIpsItem],
                     direction="write",
                 ),
                 "didinfo_enabled": didinfo_enabled,
@@ -605,6 +616,17 @@ class RawSipTrunksClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -760,6 +782,17 @@ class AsyncRawSipTrunksClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -914,7 +947,7 @@ class AsyncRawSipTrunksClient:
                 "ip_restrict": ip_restrict,
                 "allowed_ips": convert_and_respect_annotation_metadata(
                     object_=allowed_ips,
-                    annotation=typing.Optional[typing.Sequence[SipTrunkCreateRequestAllowedIpsItem]],
+                    annotation=typing.Sequence[SipTrunkCreateRequestAllowedIpsItem],
                     direction="write",
                 ),
                 "didinfo_enabled": didinfo_enabled,
@@ -1216,7 +1249,7 @@ class AsyncRawSipTrunksClient:
                 "ip_restrict": ip_restrict,
                 "allowed_ips": convert_and_respect_annotation_metadata(
                     object_=allowed_ips,
-                    annotation=typing.Optional[typing.Sequence[SipTrunkUpdateRequestAllowedIpsItem]],
+                    annotation=typing.Sequence[SipTrunkUpdateRequestAllowedIpsItem],
                     direction="write",
                 ),
                 "didinfo_enabled": didinfo_enabled,
@@ -1286,6 +1319,17 @@ class AsyncRawSipTrunksClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
