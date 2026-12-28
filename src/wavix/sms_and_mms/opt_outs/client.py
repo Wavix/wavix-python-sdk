@@ -102,7 +102,9 @@ class OptOutsClient:
         )
         return _response.data
 
-    def create(self, *, opt_out: OptOut, request_options: typing.Optional[RequestOptions] = None) -> SuccessResponse:
+    def create(
+        self, *, opt_out: OptOut, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.Optional[SuccessResponse]:
         """
         Opts a phone number out of receiving messages from a Sender ID, a 10DLC campaign, or all outbound messages.
 
@@ -115,7 +117,7 @@ class OptOutsClient:
 
         Returns
         -------
-        SuccessResponse
+        typing.Optional[SuccessResponse]
             Returns a success confirmation. The opt-out is created.
 
         Examples
@@ -233,7 +235,7 @@ class AsyncOptOutsClient:
 
     async def create(
         self, *, opt_out: OptOut, request_options: typing.Optional[RequestOptions] = None
-    ) -> SuccessResponse:
+    ) -> typing.Optional[SuccessResponse]:
         """
         Opts a phone number out of receiving messages from a Sender ID, a 10DLC campaign, or all outbound messages.
 
@@ -246,7 +248,7 @@ class AsyncOptOutsClient:
 
         Returns
         -------
-        SuccessResponse
+        typing.Optional[SuccessResponse]
             Returns a success confirmation. The opt-out is created.
 
         Examples

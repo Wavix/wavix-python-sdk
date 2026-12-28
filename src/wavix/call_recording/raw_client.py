@@ -60,7 +60,7 @@ class RawCallRecordingClient:
             Filters recordings by the unique call ID.
 
         sip_trunks : typing.Optional[typing.Union[str, typing.Sequence[str]]]
-            Filters recordings of outbound calls placed through the listed SIP trunk logins.
+            Filters recordings of outbound calls placed through the listed SIP trunk logins, one `sip_trunks[]` per login.
 
         page : typing.Optional[int]
             Page number to retrieve. Default `1`.
@@ -85,7 +85,7 @@ class RawCallRecordingClient:
                 "from": from_,
                 "to": to,
                 "call_uuid": call_uuid,
-                "sip_trunks": sip_trunks,
+                "sip_trunks[]": sip_trunks,
                 "page": page,
                 "per_page": per_page,
             },
@@ -422,7 +422,7 @@ class AsyncRawCallRecordingClient:
             Filters recordings by the unique call ID.
 
         sip_trunks : typing.Optional[typing.Union[str, typing.Sequence[str]]]
-            Filters recordings of outbound calls placed through the listed SIP trunk logins.
+            Filters recordings of outbound calls placed through the listed SIP trunk logins, one `sip_trunks[]` per login.
 
         page : typing.Optional[int]
             Page number to retrieve. Default `1`.
@@ -447,7 +447,7 @@ class AsyncRawCallRecordingClient:
                 "from": from_,
                 "to": to,
                 "call_uuid": call_uuid,
-                "sip_trunks": sip_trunks,
+                "sip_trunks[]": sip_trunks,
                 "page": page,
                 "per_page": per_page,
             },

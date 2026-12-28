@@ -106,14 +106,14 @@ class Number(UniversalBaseModel):
     Total inbound call duration in seconds for current month.
     """
 
-    added: dt.datetime = pydantic.Field()
+    added: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Date and time the phone number was purchased in ISO 8601 format.
+    Date and time the phone number was purchased in ISO 8601 format. `null` when the purchase date isn't recorded.
     """
 
-    paid_until: dt.date = pydantic.Field()
+    paid_until: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Date until which the number is paid.
+    Date and time until which the number is paid, in ISO 8601 format. `null` when no paid period is recorded.
     """
 
     sms_enabled: bool = pydantic.Field()

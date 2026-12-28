@@ -90,7 +90,7 @@ class CdrsClient:
             Page number to retrieve. Default `1`.
 
         per_page : typing.Optional[int]
-            Number of records to return per page. Default `25`.
+            Number of records to return per page. Default `100`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -261,6 +261,7 @@ class CdrsClient:
             The unique ID of the call.
 
         language : typing.Optional[TranscriptionLanguage]
+            When `language` is `null` or omitted, the call's own language is used when it has one; otherwise the platform auto-detects the language.
 
         webhook_url : typing.Optional[str]
             Webhook URL to receive status updates.
@@ -410,10 +411,10 @@ class CdrsClient:
             Filters CDRs by the unique call ID.
 
         page : typing.Optional[int]
-            Page number to retrieve. Default `1`.
+            Not used. The stream returns every matching call.
 
         per_page : typing.Optional[int]
-            Number of records to return per page. Default `25`.
+            Not used. The stream returns every matching call.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -445,7 +446,7 @@ class CdrsClient:
             sip_trunk="12321",
             uuid_="99df5ffd-962a-410f-bcce-d08f1f7f328c",
             page=1,
-            per_page=25,
+            per_page=100,
         )
         for chunk in response:
             yield chunk
@@ -539,7 +540,7 @@ class AsyncCdrsClient:
             Page number to retrieve. Default `1`.
 
         per_page : typing.Optional[int]
-            Number of records to return per page. Default `25`.
+            Number of records to return per page. Default `100`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -724,6 +725,7 @@ class AsyncCdrsClient:
             The unique ID of the call.
 
         language : typing.Optional[TranscriptionLanguage]
+            When `language` is `null` or omitted, the call's own language is used when it has one; otherwise the platform auto-detects the language.
 
         webhook_url : typing.Optional[str]
             Webhook URL to receive status updates.
@@ -897,10 +899,10 @@ class AsyncCdrsClient:
             Filters CDRs by the unique call ID.
 
         page : typing.Optional[int]
-            Page number to retrieve. Default `1`.
+            Not used. The stream returns every matching call.
 
         per_page : typing.Optional[int]
-            Number of records to return per page. Default `25`.
+            Not used. The stream returns every matching call.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -936,7 +938,7 @@ class AsyncCdrsClient:
                 sip_trunk="12321",
                 uuid_="99df5ffd-962a-410f-bcce-d08f1f7f328c",
                 page=1,
-                per_page=25,
+                per_page=100,
             )
             async for chunk in response:
                 yield chunk

@@ -6,10 +6,17 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .types import ListAllMessagesRequestMessageType, ListMessagesRequestMessageType
+    from .types import (
+        ListAllMessagesRequestMessageType,
+        ListAllMessagesRequestType,
+        ListMessagesRequestMessageType,
+        ListMessagesRequestType,
+    )
 _dynamic_imports: typing.Dict[str, str] = {
     "ListAllMessagesRequestMessageType": ".types",
+    "ListAllMessagesRequestType": ".types",
     "ListMessagesRequestMessageType": ".types",
+    "ListMessagesRequestType": ".types",
 }
 
 
@@ -34,4 +41,9 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["ListAllMessagesRequestMessageType", "ListMessagesRequestMessageType"]
+__all__ = [
+    "ListAllMessagesRequestMessageType",
+    "ListAllMessagesRequestType",
+    "ListMessagesRequestMessageType",
+    "ListMessagesRequestType",
+]

@@ -24,9 +24,9 @@ class SipTrunkResponse(UniversalBaseModel):
     Caller ID configured on the SIP trunk. Contains `null` if no Caller ID is set, or an empty string if multiple Caller IDs are allowed.
     """
 
-    label: str = pydantic.Field()
+    label: typing.Optional[str] = pydantic.Field(default=None)
     """
-    User-defined name of the SIP trunk
+    User-defined name of the SIP trunk. `null` when the trunk has no name.
     """
 
     ip_restrict: typing.Optional[bool] = pydantic.Field(default=None)

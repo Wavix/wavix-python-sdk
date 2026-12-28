@@ -60,7 +60,7 @@ class CallRecordingClient:
             Filters recordings by the unique call ID.
 
         sip_trunks : typing.Optional[typing.Union[str, typing.Sequence[str]]]
-            Filters recordings of outbound calls placed through the listed SIP trunk logins.
+            Filters recordings of outbound calls placed through the listed SIP trunk logins, one `sip_trunks[]` per login.
 
         page : typing.Optional[int]
             Page number to retrieve. Default `1`.
@@ -254,7 +254,7 @@ class AsyncCallRecordingClient:
             Filters recordings by the unique call ID.
 
         sip_trunks : typing.Optional[typing.Union[str, typing.Sequence[str]]]
-            Filters recordings of outbound calls placed through the listed SIP trunk logins.
+            Filters recordings of outbound calls placed through the listed SIP trunk logins, one `sip_trunks[]` per login.
 
         page : typing.Optional[int]
             Page number to retrieve. Default `1`.

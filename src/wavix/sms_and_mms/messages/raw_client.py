@@ -28,7 +28,9 @@ from ...types.message_response import MessageResponse
 from ...types.send_messages_response import SendMessagesResponse
 from ...types.unauthorized_error_response import UnauthorizedErrorResponse
 from .types.list_all_messages_request_message_type import ListAllMessagesRequestMessageType
+from .types.list_all_messages_request_type import ListAllMessagesRequestType
 from .types.list_messages_request_message_type import ListMessagesRequestMessageType
+from .types.list_messages_request_type import ListMessagesRequestType
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -42,7 +44,7 @@ class RawMessagesClient:
     def list(
         self,
         *,
-        type: str,
+        type: ListMessagesRequestType,
         sent_after: typing.Optional[dt.date] = None,
         sent_before: typing.Optional[dt.date] = None,
         from_: typing.Optional[str] = None,
@@ -59,7 +61,7 @@ class RawMessagesClient:
 
         Parameters
         ----------
-        type : str
+        type : ListMessagesRequestType
             Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
 
         sent_after : typing.Optional[dt.date]
@@ -400,7 +402,7 @@ class RawMessagesClient:
     def list_all(
         self,
         *,
-        type: str,
+        type: ListAllMessagesRequestType,
         sent_after: typing.Optional[str] = None,
         sent_before: typing.Optional[str] = None,
         from_: typing.Optional[str] = None,
@@ -415,7 +417,7 @@ class RawMessagesClient:
 
         Parameters
         ----------
-        type : str
+        type : ListAllMessagesRequestType
             Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
 
         sent_after : typing.Optional[str]
@@ -485,6 +487,17 @@ class RawMessagesClient:
 
                         return HttpResponse(response=_response, data=_iter())
                     _response.read()
+                    if _response.status_code == 400:
+                        raise BadRequestError(
+                            headers=dict(_response.headers),
+                            body=typing.cast(
+                                typing.Any,
+                                parse_obj_as(
+                                    type_=typing.Any,  # type: ignore
+                                    object_=_response.json(),
+                                ),
+                            ),
+                        )
                     if _response.status_code == 401:
                         raise UnauthorizedError(
                             headers=dict(_response.headers),
@@ -531,7 +544,7 @@ class AsyncRawMessagesClient:
     async def list(
         self,
         *,
-        type: str,
+        type: ListMessagesRequestType,
         sent_after: typing.Optional[dt.date] = None,
         sent_before: typing.Optional[dt.date] = None,
         from_: typing.Optional[str] = None,
@@ -548,7 +561,7 @@ class AsyncRawMessagesClient:
 
         Parameters
         ----------
-        type : str
+        type : ListMessagesRequestType
             Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
 
         sent_after : typing.Optional[dt.date]
@@ -891,7 +904,7 @@ class AsyncRawMessagesClient:
     async def list_all(
         self,
         *,
-        type: str,
+        type: ListAllMessagesRequestType,
         sent_after: typing.Optional[str] = None,
         sent_before: typing.Optional[str] = None,
         from_: typing.Optional[str] = None,
@@ -906,7 +919,7 @@ class AsyncRawMessagesClient:
 
         Parameters
         ----------
-        type : str
+        type : ListAllMessagesRequestType
             Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
 
         sent_after : typing.Optional[str]
@@ -976,6 +989,17 @@ class AsyncRawMessagesClient:
 
                         return AsyncHttpResponse(response=_response, data=_iter())
                     await _response.aread()
+                    if _response.status_code == 400:
+                        raise BadRequestError(
+                            headers=dict(_response.headers),
+                            body=typing.cast(
+                                typing.Any,
+                                parse_obj_as(
+                                    type_=typing.Any,  # type: ignore
+                                    object_=_response.json(),
+                                ),
+                            ),
+                        )
                     if _response.status_code == 401:
                         raise UnauthorizedError(
                             headers=dict(_response.headers),

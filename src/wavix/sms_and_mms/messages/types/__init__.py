@@ -7,10 +7,14 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .list_all_messages_request_message_type import ListAllMessagesRequestMessageType
+    from .list_all_messages_request_type import ListAllMessagesRequestType
     from .list_messages_request_message_type import ListMessagesRequestMessageType
+    from .list_messages_request_type import ListMessagesRequestType
 _dynamic_imports: typing.Dict[str, str] = {
     "ListAllMessagesRequestMessageType": ".list_all_messages_request_message_type",
+    "ListAllMessagesRequestType": ".list_all_messages_request_type",
     "ListMessagesRequestMessageType": ".list_messages_request_message_type",
+    "ListMessagesRequestType": ".list_messages_request_type",
 }
 
 
@@ -35,4 +39,9 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["ListAllMessagesRequestMessageType", "ListMessagesRequestMessageType"]
+__all__ = [
+    "ListAllMessagesRequestMessageType",
+    "ListAllMessagesRequestType",
+    "ListMessagesRequestMessageType",
+    "ListMessagesRequestType",
+]

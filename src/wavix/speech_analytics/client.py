@@ -65,7 +65,7 @@ class SpeechAnalyticsClient:
             See core.File for more documentation
 
         callback_url : str
-            URL that receives the POST callback when transcription completes.
+            URL that receives the POST callback when transcription completes. Must be an `http` or `https` URL.
 
         insights : typing.Optional[bool]
             When `true`, generates conversation insights alongside the transcript.
@@ -144,7 +144,7 @@ class SpeechAnalyticsClient:
             The `request_id` of the transcription, returned when the file was uploaded.
 
         callback_url : str
-            Callback URL for transcription status updates.
+            Callback URL for transcription status updates. Must be an `http` or `https` URL.
 
         insights : typing.Optional[bool]
             Indicates whether to enable insights generation.
@@ -230,7 +230,7 @@ class AsyncSpeechAnalyticsClient:
             See core.File for more documentation
 
         callback_url : str
-            URL that receives the POST callback when transcription completes.
+            URL that receives the POST callback when transcription completes. Must be an `http` or `https` URL.
 
         insights : typing.Optional[bool]
             When `true`, generates conversation insights alongside the transcript.
@@ -325,7 +325,7 @@ class AsyncSpeechAnalyticsClient:
             The `request_id` of the transcription, returned when the file was uploaded.
 
         callback_url : str
-            Callback URL for transcription status updates.
+            Callback URL for transcription status updates. Must be an `http` or `https` URL.
 
         insights : typing.Optional[bool]
             Indicates whether to enable insights generation.

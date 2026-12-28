@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class OptOut(UniversalBaseModel):
     number: str = pydantic.Field()
     """
-    Phone number to opt out.
+    Phone number to opt out, in E.164 format. The leading `+` is optional.
     """
 
     sender_id: typing.Optional[str] = pydantic.Field(default=None)

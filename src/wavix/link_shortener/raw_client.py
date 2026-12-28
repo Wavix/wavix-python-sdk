@@ -52,7 +52,7 @@ class RawLinkShortenerClient:
             Fallback URL for expired or invalid links. Must be `https://` — same open-redirect/phishing considerations as `link` apply.
 
         phone : typing.Optional[str]
-            Phone number the short link is associated with, in E.164 format (without the leading `+`). Used to attribute click metrics returned by short link metrics list.
+            Phone number the short link is associated with, in E.164 format. The leading `+` is optional. Used to attribute click metrics returned by short link metrics list.
 
         utm_campaign : typing.Optional[str]
             UTM campaign name for tracking insights.
@@ -185,7 +185,7 @@ class AsyncRawLinkShortenerClient:
             Fallback URL for expired or invalid links. Must be `https://` — same open-redirect/phishing considerations as `link` apply.
 
         phone : typing.Optional[str]
-            Phone number the short link is associated with, in E.164 format (without the leading `+`). Used to attribute click metrics returned by short link metrics list.
+            Phone number the short link is associated with, in E.164 format. The leading `+` is optional. Used to attribute click metrics returned by short link metrics list.
 
         utm_campaign : typing.Optional[str]
             UTM campaign name for tracking insights.

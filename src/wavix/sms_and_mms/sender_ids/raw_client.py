@@ -111,8 +111,8 @@ class RawSenderIdsClient:
         type: SenderIdType,
         countries: typing.Sequence[str],
         usecase: SenderIdCreateRequestUsecase,
+        samples: typing.Sequence[str],
         monthly_volume: typing.Optional[SenderIdCreateRequestMonthlyVolume] = OMIT,
-        samples: typing.Optional[typing.Sequence[str]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[SenderIdDetails]:
         """
@@ -121,7 +121,7 @@ class RawSenderIdsClient:
         Parameters
         ----------
         sender_id : str
-            Sender ID name. Can be either an alphanumeric string or a  phone number.
+            Sender ID name. For an alphanumeric Sender ID, 3 to 11 letters, digits, spaces, and `+ _ & -`, with at least one letter and no leading space. For a numeric one, a purchased SMS-enabled number, digits only.
 
         type : SenderIdType
 
@@ -131,11 +131,11 @@ class RawSenderIdsClient:
         usecase : SenderIdCreateRequestUsecase
             Primary use case for the Sender ID. One of `transactional` (account or order notifications), `promo` (marketing and promotional messages), or `authentication` (one-time passcodes and verification codes).
 
+        samples : typing.Sequence[str]
+            Examples of the messages you plan to send from the Sender ID, 1 to 3.
+
         monthly_volume : typing.Optional[SenderIdCreateRequestMonthlyVolume]
             Expected number of messages sent per month from the Sender ID. One of `1-1000`, `1001-20000`, `20001-50000`, `50001-100000`, or `More than 100000`. Each value is the message-count band for the month.
-
-        samples : typing.Optional[typing.Sequence[str]]
-            Message samples.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -506,8 +506,8 @@ class AsyncRawSenderIdsClient:
         type: SenderIdType,
         countries: typing.Sequence[str],
         usecase: SenderIdCreateRequestUsecase,
+        samples: typing.Sequence[str],
         monthly_volume: typing.Optional[SenderIdCreateRequestMonthlyVolume] = OMIT,
-        samples: typing.Optional[typing.Sequence[str]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[SenderIdDetails]:
         """
@@ -516,7 +516,7 @@ class AsyncRawSenderIdsClient:
         Parameters
         ----------
         sender_id : str
-            Sender ID name. Can be either an alphanumeric string or a  phone number.
+            Sender ID name. For an alphanumeric Sender ID, 3 to 11 letters, digits, spaces, and `+ _ & -`, with at least one letter and no leading space. For a numeric one, a purchased SMS-enabled number, digits only.
 
         type : SenderIdType
 
@@ -526,11 +526,11 @@ class AsyncRawSenderIdsClient:
         usecase : SenderIdCreateRequestUsecase
             Primary use case for the Sender ID. One of `transactional` (account or order notifications), `promo` (marketing and promotional messages), or `authentication` (one-time passcodes and verification codes).
 
+        samples : typing.Sequence[str]
+            Examples of the messages you plan to send from the Sender ID, 1 to 3.
+
         monthly_volume : typing.Optional[SenderIdCreateRequestMonthlyVolume]
             Expected number of messages sent per month from the Sender ID. One of `1-1000`, `1001-20000`, `20001-50000`, `50001-100000`, or `More than 100000`. Each value is the message-count band for the month.
-
-        samples : typing.Optional[typing.Sequence[str]]
-            Message samples.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
